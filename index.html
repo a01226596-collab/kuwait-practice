@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kuwait eVisa Lookup - Practice Demo</title>
+  <title>Kuwait E-Visa - Practice Demo</title>
   <style>
     * { box-sizing: border-box; }
     body {
@@ -31,7 +31,6 @@
     .topbar h2 {
       margin: 0;
       font-size: 18px;
-      letter-spacing: 0.3px;
     }
     .topbar p {
       margin: 5px 0 0;
@@ -76,9 +75,6 @@
       border: none;
       border-radius: 6px;
       cursor: pointer;
-    }
-    button:hover {
-      background: #0b3961;
     }
     .hint {
       margin-top: 10px;
@@ -125,8 +121,8 @@
 <body>
   <div class="wrapper">
     <div class="topbar">
-      <h2>eVisa Verification Portal</h2>
-      <p>UI &amp; Flow Prototype</p>
+      <h2>Kuwait E-Visa Portal</h2>
+      <p>Practice &amp; UI Demonstration</p>
     </div>
     <div class="demo-banner">
       PRACTICE / DEMO ONLY — SAMPLE DATA
@@ -140,10 +136,10 @@
         placeholder="e.g. EP123456 or EQ1860808"
         autocomplete="off"
       />
-      <button id="verifyBtn" type="button">Check Status</button>
+      <button id="verifyBtn" type="button">Verify</button>
 
       <div class="hint">
-        Sample IDs for testing: <strong>EP123456</strong>, <strong>EQ1860808</strong>
+        Sample IDs: <strong>EP123456</strong>, <strong>EQ1860808</strong>
       </div>
 
       <div id="resultCard" class="result-card">
@@ -171,12 +167,12 @@
     const practiceRecords = {
       "EP123456": {
         name: "Sample Applicant A",
-        type: "Visit eVisa (Sample)",
+        type: "Kuwait E-Visa (Sample)",
         status: "Sample Active"
       },
       "EQ1860808": {
         name: "Sample Applicant B",
-        type: "Entry Permit (Sample)",
+        type: "Kuwait E-Visa (Sample)",
         status: "Sample Under Review"
       }
     };
