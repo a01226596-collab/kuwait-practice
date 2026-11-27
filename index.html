@@ -3,40 +3,199 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Visa Status Practice Page</title>
+  <title>Kuwait eVisa Lookup - Practice Demo</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 16px; }
-    .card { max-width: 480px; margin: auto; background: #fff; padding: 16px; border: 1px solid #d1d5db; }
-    input, button { width: 100%; padding: 8px; margin-top: 8px; box-sizing: border-box; }
-    button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; }
-    .result { margin-top: 14px; padding: 10px; background: #f9fafb; border: 1px solid #e5e7eb; display: none; }
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #eef2f6;
+      margin: 0;
+      padding: 18px;
+      color: #111827;
+    }
+    .wrapper {
+      max-width: 460px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      overflow: hidden;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    }
+    .topbar {
+      background: #0f4c81;
+      color: #ffffff;
+      padding: 16px;
+      text-align: center;
+    }
+    .topbar h2 {
+      margin: 0;
+      font-size: 18px;
+      letter-spacing: 0.3px;
+    }
+    .topbar p {
+      margin: 5px 0 0;
+      font-size: 12px;
+      opacity: 0.9;
+    }
+    .demo-banner {
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 12px;
+      text-align: center;
+      padding: 7px 12px;
+      border-bottom: 1px solid #fde68a;
+      font-weight: bold;
+    }
+    .content {
+      padding: 18px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: bold;
+      margin-bottom: 6px;
+      color: #374151;
+    }
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      font-size: 15px;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+    button {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+      font-weight: bold;
+      background: #0f4c81;
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #0b3961;
+    }
+    .hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .result-card {
+      margin-top: 18px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 14px;
+      display: none;
+    }
+    .row {
+      display: flex;
+      justify-content: space-between;
+      padding: 7px 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 13px;
+    }
+    .row:last-child {
+      border-bottom: none;
+    }
+    .label {
+      color: #475569;
+      font-weight: bold;
+    }
+    .val {
+      color: #0f172a;
+      text-align: right;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      background: #dcfce7;
+      color: #166534;
+    }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h3>Passport Verification (Practice)</h3>
-    <label for="passport">Passport Number</label>
-    <input id="passport" type="text" placeholder="Enter sample passport e.g. EP123456" />
-    <button id="checkBtn" type="button">Verify</button>
+  <div class="wrapper">
+    <div class="topbar">
+      <h2>eVisa Verification Portal</h2>
+      <p>UI &amp; Flow Prototype</p>
+    </div>
+    <div class="demo-banner">
+      PRACTICE / DEMO ONLY — SAMPLE DATA
+    </div>
 
-    <div id="resultBox" class="result">
-      <p><strong>Passport:</strong> <span id="outPass"></span></p>
-      <p><strong>Status:</strong> <span id="outStatus"></span></p>
+    <div class="content">
+      <label for="passportInput">Passport Number</label>
+      <input
+        id="passportInput"
+        type="text"
+        placeholder="e.g. EP123456 or EQ1860808"
+        autocomplete="off"
+      />
+      <button id="verifyBtn" type="button">Check Status</button>
+
+      <div class="hint">
+        Sample IDs for testing: <strong>EP123456</strong>, <strong>EQ1860808</strong>
+      </div>
+
+      <div id="resultCard" class="result-card">
+        <div class="row">
+          <span class="label">Applicant (Sample)</span>
+          <span class="val" id="resName">-</span>
+        </div>
+        <div class="row">
+          <span class="label">Passport No.</span>
+          <span class="val" id="resPassport">-</span>
+        </div>
+        <div class="row">
+          <span class="label">Visa Type (Sample)</span>
+          <span class="val" id="resType">-</span>
+        </div>
+        <div class="row">
+          <span class="label">Status</span>
+          <span class="val"><span class="badge" id="resStatus">-</span></span>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const sampleData = {
-      "EP123456": "Sample Record - Active",
-      "EQ1860808": "Sample Record - Under Review"
+    const practiceRecords = {
+      "EP123456": {
+        name: "Sample Applicant A",
+        type: "Visit eVisa (Sample)",
+        status: "Sample Active"
+      },
+      "EQ1860808": {
+        name: "Sample Applicant B",
+        type: "Entry Permit (Sample)",
+        status: "Sample Under Review"
+      }
     };
 
-    document.getElementById("checkBtn").addEventListener("click", () => {
-      const val = document.getElementById("passport").value.trim().toUpperCase();
-      const box = document.getElementById("resultBox");
-      document.getElementById("outPass").textContent = val || "N/A";
-      document.getElementById("outStatus").textContent = sampleData[val] || "Not in sample list";
-      box.style.display = "block";
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      const code = document.getElementById("passportInput").value.trim().toUpperCase();
+      const card = document.getElementById("resultCard");
+
+      if (!code) {
+        alert("Please enter a sample passport number.");
+        return;
+      }
+
+      const found = practiceRecords[code];
+      document.getElementById("resName").textContent = found ? found.name : "Not in Sample List";
+      document.getElementById("resPassport").textContent = code;
+      document.getElementById("resType").textContent = found ? found.type : "N/A";
+      document.getElementById("resStatus").textContent = found ? found.status : "No Match";
+      card.style.display = "block";
     });
   </script>
 </body>
