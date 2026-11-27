@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Visa Status Practice Page</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f4f6; margin: 0; padding: 16px; }
+    .card { max-width: 480px; margin: auto; background: #fff; padding: 16px; border: 1px solid #d1d5db; }
+    input, button { width: 100%; padding: 8px; margin-top: 8px; box-sizing: border-box; }
+    button { background: #1d4ed8; color: #fff; border: none; cursor: pointer; }
+    .result { margin-top: 14px; padding: 10px; background: #f9fafb; border: 1px solid #e5e7eb; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h3>Passport Verification (Practice)</h3>
+    <label for="passport">Passport Number</label>
+    <input id="passport" type="text" placeholder="Enter sample passport e.g. EP123456" />
+    <button id="checkBtn" type="button">Verify</button>
+
+    <div id="resultBox" class="result">
+      <p><strong>Passport:</strong> <span id="outPass"></span></p>
+      <p><strong>Status:</strong> <span id="outStatus"></span></p>
+    </div>
+  </div>
+
+  <script>
+    const sampleData = {
+      "EP123456": "Sample Record - Active",
+      "EQ1860808": "Sample Record - Under Review"
+    };
+
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      const val = document.getElementById("passport").value.trim().toUpperCase();
+      const box = document.getElementById("resultBox");
+      document.getElementById("outPass").textContent = val || "N/A";
+      document.getElementById("outStatus").textContent = sampleData[val] || "Not in sample list";
+      box.style.display = "block";
+    });
+  </script>
+</body>
+</html>
